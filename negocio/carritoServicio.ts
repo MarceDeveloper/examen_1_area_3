@@ -1,7 +1,7 @@
 import { Carrito, CarritoItem, Producto, Compra } from '../tipos';
 import { obtenerProductos } from '../data/productos';
 import { cargarCarrito, guardarCarrito, vaciarCarrito as vaciarCarritoData } from '../data/carritoData';
-import { cargarCompras, guardarCompras, eliminarCompra as eliminarCompraData } from '../data/comprasData';
+import { cargarCompras, guardarCompras } from '../data/comprasData';
 
 export function obtenerCarrito(): Carrito {
   return cargarCarrito();
@@ -68,12 +68,4 @@ export function realizarCompra(): void {
   guardarCompras(compras);
 
   guardarCarrito({ items: [] });
-}
-
-export function obtenerListaCompras(): Compra[] {
-  return cargarCompras();
-}
-
-export function eliminarCompra(id: string): void {
-  eliminarCompraData(id);
 }
